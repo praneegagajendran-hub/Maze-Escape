@@ -1,50 +1,132 @@
-# Welcome to your Expo app 👋
+# 👑 Castle Escape
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A medieval-themed maze escape game built with **React Native** and **Expo**. Guide the princess through a procedurally generated castle maze, avoid fire traps and guards, and reach the exit gate before time runs out!
 
-## Get started
+## 🎮 About the Game
 
-1. Install dependencies
+Castle Escape challenges players to navigate a maze with multiple visible paths — but only **one true safe route** actually leads to freedom. Every other path hides fire traps 🔥 or guards 👹 that end the game instantly. Choose from three difficulty levels, race against a countdown timer, and try to beat your high score.
 
-   ```bash
-   npm install
-   ```
+**Features:**
+- Three difficulty levels (Easy, Medium, Hard) with scaling maze complexity
+- Procedurally generated mazes — a new layout every time you play
+- Countdown timer with urgency indicator
+- Animated pop-up for win/loss with score display
+- Persistent high score tracking across games
+- Lightweight — built entirely with emojis and native components, no image assets
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 📋 Prerequisites
 
-In the output, you'll find options to open the app in a
+Before you begin, make sure you have the following installed on your computer:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+| Requirement | Notes |
+|---|---|
+| **Node.js** (LTS, v18 or newer) | Download from [nodejs.org](https://nodejs.org) |
+| **npm** | Comes bundled with Node.js |
+| **Git** | Download from [git-scm.com](https://git-scm.com) |
+| **A code editor** (optional) | VS Code recommended |
+| **Expo Go app** | Install on your phone from the [Play Store](https://play.google.com/store/apps/details?id=host.exp.exponent) (Android) or [App Store](https://apps.apple.com/app/expo-go/id982107779) (iOS) |
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+Verify Node and npm are installed correctly by running:
 ```bash
-npm run reset-project
+node -v
+npm -v
+```
+Both commands should print version numbers without errors.
+
+---
+
+## 🚀 Getting Started
+
+### Step 1: Clone the Repository
+
+Open a terminal on your computer and run:
+```bash
+git clone <your-repository-url>
+```
+Replace `<your-repository-url>` with the actual URL of your GitHub/GitLab repo.
+
+Then move into the project folder:
+```bash
+cd <repository-folder-name>
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Step 2: Install Dependencies
 
-## Learn more
+Install all required packages:
+```bash
+npm install
+```
+This reads the `package.json` file and downloads every library the project depends on (React, React Native, Expo, etc.) into a local `node_modules` folder.
 
-To learn more about developing your project with Expo, look at the following resources:
+### Step 3: Start the Development Server
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Run:
+```bash
+npx expo start
+```
+This starts the **Metro bundler** and opens **Expo Dev Tools** in your terminal/browser, displaying a QR code.
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+## 📱 Running the App on Your Phone (via Expo Go)
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+1. Make sure your **phone and computer are connected to the same Wi-Fi network**.
+2. Open the **Expo Go** app on your phone.
+3. With `npx expo start` running in your terminal, a QR code will appear.
+4. Scan the QR code:
+   - **Android**: Open Expo Go → tap "Scan QR Code" → scan it directly in-app.
+   - **iOS**: Open the phone's default **Camera** app → point it at the QR code → tap the notification that appears to open it in Expo Go.
+5. The app will bundle and load on your phone. Wait a few seconds for the JavaScript bundle to download.
+6. The **Castle Escape** title screen should appear — you're ready to play!
+
+### Making Changes While Testing
+
+Any time you save a change to the code on your computer, the app will automatically **hot-reload** on your phone within a few seconds — no need to rescan the QR code or restart anything.
+
+---
+
+## 🛠 Useful Commands Reference
+
+| Command | What it does |
+|---|---|
+| `git clone <url>` | Downloads a copy of the repository to your computer |
+| `cd <folder>` | Moves your terminal into the project folder |
+| `npm install` | Installs all project dependencies listed in `package.json` |
+| `npx expo start` | Starts the local development server and displays the QR code |
+| `npx expo start --clear` | Starts the server and clears the bundler cache (use if you hit strange errors) |
+| `npx expo start --tunnel` | Use if your phone and computer are on different networks (slower, but works over the internet) |
+
+---
+
+## ❓ Troubleshooting
+
+- **QR code won't scan / "Something went wrong"**: Make sure both devices are on the same Wi-Fi network. If not possible, run `npx expo start --tunnel` instead.
+- **Blank screen or stuck loading**: Shake your phone to open the Expo Go developer menu, then tap "Reload."
+- **Changes not appearing on phone**: Confirm the terminal shows no red error text, and that you saved the file. Try `npx expo start --clear` to reset the cache.
+- **"Metro Bundler" errors in terminal**: Stop the server (`Ctrl + C`), run `npm install` again, then restart with `npx expo start`.
+
+---
+
+## 📂 Project Structure
+
+```
+├── app/
+│   ├── index.tsx        # Main game screen (all game logic + UI)
+│   └── _layout.tsx       # Navigation/layout wrapper (Expo Router)
+├── package.json          # Project dependencies and scripts
+└── README.md              # This file
+```
+
+---
+
+## 🧩 Tech Stack
+
+- [React Native](https://reactnative.dev/)
+- [Expo](https://expo.dev/) & [Expo Router](https://expo.github.io/router/docs/)
+- TypeScript / JavaScript (no external UI libraries — built entirely with core React Native components)
+
+---
+
+Enjoy helping the princess escape the castle! 👸🏰
